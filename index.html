@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>小红书本地引导式搜索 Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="phone" aria-label="小红书本地同城交互 Demo">
+        <section id="homeView" class="home-view">
+          <header class="status-bar-home" aria-label="系统状态栏">
+            <span class="time">20:55</span>
+            <div class="status-right">
+              <span class="signal">▮▮▮▮</span>
+              <span class="wifi">◜◝</span>
+              <span class="battery"><span class="battery-fill"></span></span>
+            </div>
+          </header>
+
+          <section class="top-tabs">
+            <button class="icon-btn" id="entryGuideBtn" aria-label="消息入口">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19.2 17.3a8.6 8.6 0 0 1-5.6 2H7.4l-3 2v-4A8.6 8.6 0 1 1 19.2 17.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <nav class="primary-tabs" aria-label="一级标签">
+              <button class="tab">关注</button>
+              <button class="tab">发现</button>
+              <button class="tab active">上海</button>
+            </nav>
+
+            <button class="icon-btn" aria-label="搜索">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M16.2 16.2L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </section>
+
+          <nav class="secondary-tabs" aria-label="二级标签">
+            <button class="active">全城 ^</button>
+            <button>推荐</button>
+            <button>美食</button>
+            <button>热门打卡地</button>
+            <button>周末出行</button>
+            <button>购物</button>
+          </nav>
+
+          <section class="content">
+            <section class="map-banner">
+              <button class="map-entry" id="openGuideBtn">
+                <span class="map-dot"></span>
+                <span>地图探索</span>
+                <span class="arrow">›</span>
+              </button>
+              <button class="map-city">上海 ↪</button>
+            </section>
+
+            <section class="local-panel">
+              <div class="guide-search-row" aria-label="智能引导搜索">
+                <input id="homeGuideInput" type="text" value="" placeholder="搜索附近地点" />
+                <button id="openGuideSearchBtn" class="guide-search-btn">✨ 智能引导搜索</button>
+              </div>
+
+              <div class="distance-row">
+                <h3>距离位置</h3>
+                <div class="distance-options" role="tablist" aria-label="距离筛选">
+                  <button class="distance-option active" data-distance="all">全城</button>
+                  <button class="distance-option" data-distance="1">1km</button>
+                  <button class="distance-option" data-distance="3">3km</button>
+                  <button class="distance-option" data-distance="5">5km</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="mock-feed" aria-label="热门商圈">
+              <div class="district-col">
+                <p class="hot">热门商圈</p>
+                <p>黄浦区</p>
+                <p>浦东新区</p>
+                <p>徐汇区</p>
+                <p>长宁区</p>
+                <p>静安区</p>
+                <p>闵行区</p>
+                <p>松江区</p>
+              </div>
+              <div class="street-col">
+                <p>淮海路</p>
+                <p>北京路</p>
+                <p>徐家汇</p>
+                <p>小陆家嘴商圈</p>
+                <p>中山公园</p>
+                <p>静安寺</p>
+                <p>陆家嘴</p>
+                <p>湖南路</p>
+              </div>
+            </section>
+
+            <section class="feed-preview">
+              <article class="feed-card">
+                <div class="thumb thumb-left"></div>
+                <p class="feed-title">上海的蛋糕店已经 next level 了…</p>
+                <div class="meta-row">
+                  <span>长风轻和鸣</span>
+                  <span>♡ 1万</span>
+                </div>
+              </article>
+              <article class="feed-card">
+                <div class="thumb thumb-right"></div>
+                <p class="feed-title">周末 citywalk 可以这样安排</p>
+                <div class="meta-row">
+                  <span>轻城计划</span>
+                  <span>♡ 7832</span>
+                </div>
+              </article>
+            </section>
+          </section>
+
+          <nav class="bottom-nav" aria-label="底部导航">
+            <button class="active">首页</button>
+            <button>市集</button>
+            <button class="publish">＋</button>
+            <button>消息</button>
+            <button>我</button>
+          </nav>
+        </section>
+
+        <section id="guideView" class="guide-view hidden">
+          <button id="backBtn" class="back-btn" aria-label="返回">‹</button>
+
+          <section class="guide-card">
+            <div class="guide-head">
+              <h2>AI智能引导搜索 <span class="spark">✦</span></h2>
+              <span id="stepText" class="step-badge"></span>
+            </div>
+
+            <p id="landingQuery" class="landing-query">「用户输入的 query」</p>
+            <p id="currentQuestion" class="current-question">问题加载中...</p>
+
+            <div id="selectedChips" class="selected-chips"></div>
+
+            <div class="custom-row">
+              <input id="customAnswerInput" type="text" placeholder="都不是我想要的，这步我要自定义" />
+              <button id="nextStepBtn" class="next-step" aria-label="下一步">→</button>
+            </div>
+          </section>
+
+          <section id="cloudArea" class="cloud-area" aria-live="polite"></section>
+          <section id="resultArea" class="result-area hidden" aria-live="polite"></section>
+        </section>
+
+        <div id="feedbackSheetMask" class="sheet-mask hidden" aria-hidden="true"></div>
+        <section
+          id="feedbackSheet"
+          class="feedback-sheet hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="feedbackSheetTitle"
+        >
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <button id="feedbackCloseBtn" class="sheet-close" aria-label="关闭反馈面板">✕</button>
+          <h3 id="feedbackSheetTitle">为什么不喜欢这次引导结果？</h3>
+          <p class="sheet-sub">😞 内容反馈</p>
+
+          <div id="feedbackReasonList" class="feedback-reason-grid">
+            <button class="feedback-reason" data-reason="环节复杂">环节复杂</button>
+            <button class="feedback-reason" data-reason="返回结果少">返回结果少</button>
+            <button class="feedback-reason" data-reason="设问逻辑不清">设问逻辑不清</button>
+            <button class="feedback-reason" data-reason="选项过少">选项过少</button>
+            <button class="feedback-reason" data-reason="结果不够精准">结果不够精准</button>
+            <button class="feedback-reason" data-reason="耗时偏长">耗时偏长</button>
+          </div>
+
+          <button id="feedbackSubmitBtn" class="feedback-submit" disabled>提交反馈</button>
+        </section>
+
+        <div id="toast" class="toast hidden" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
